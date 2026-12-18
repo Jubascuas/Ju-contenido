@@ -618,19 +618,25 @@ const works=[
   {cat:'cortos',t:'Cortometraje',c:'Corto · ficción',yt:'3vCvhz32SUk',th:'maxres1',f:'h'},
   {cat:'ugc',t:'Fénix',c:'UGC · marca',v:'ugc/fenix-fabrica.mp4',f:'v'},
   {cat:'diseno',t:'Rainbow',c:'Diseño · motion',v:'diseno/rainbow-bici-rodado20.mp4',f:'v'},
+  {cat:'edicion',t:'Buongiorno Propiedades',c:'Edición · reel',ig:'Dec0ClADO02',img:'reels/buongiorno-estacion.jpg',f:'v'},
+  {cat:'ugc',t:'Positive Home',c:'UGC · guionado',ig:'DbMLqpGB56i',img:'reels/positive-home.jpg',f:'v'},
+  {cat:'ugc',t:'Top Alto Vestir',c:'UGC · guionado',ig:'DaJUJOJvb1f',img:'reels/top-alto-vestir.jpg',f:'v'},
+  {cat:'ugc',t:'Sillas Fénix',c:'UGC · guion, grabación y edición',ig:'DObQ-AFD8wG',img:'reels/fenix-silla.jpg',f:'v'},
+  {cat:'edicion',t:'Pikii Studio',c:'Edición · reel',ig:'DXkcGsRh_lP',img:'reels/pikii-bienvenido.jpg',f:'v'},
+  {cat:'edicion',t:'Pikii Studio',c:'Edición · colaboración',ig:'DXuue4GCTQ1',img:'reels/pikii-busca.jpg',f:'v'},
 ];
 const track=document.getElementById('track');
 const label={cortos:'Corto',edicion:'Edición',foto:'Foto',diseno:'Diseño',ugc:'UGC'};
 works.forEach((w,i)=>{
   const el=document.createElement('article');
-  el.className='card '+w.f; el.dataset.cat=w.cat; el.dataset.cursor=w.yt||w.v?'play':'ver';
+  el.className='card '+w.f; el.dataset.cat=w.cat; el.dataset.cursor=w.yt||w.v||w.ig?'play':'ver';
   let m;
   if(w.yt) m=`<img loading="lazy" src="https://i.ytimg.com/vi/${w.yt}/${w.th||'maxresdefault'}.jpg" alt="">`;
   else if(w.v) m=`<video muted loop playsinline preload="metadata" src="${A+w.v}#t=0.5"></video>`;
   else m=`<img loading="lazy" src="${A+w.img}" alt="">`;
   el.innerHTML=`<div class="media"><span class="tag">${label[w.cat]}</span>${m}</div>
   <div class="meta-c"><div><b>${w.t}</b><span>${w.c}</span></div><span class="num">${String(i+1).padStart(2,'0')}</span></div>`;
-  el.addEventListener('click',()=>openLB(w));
+  el.addEventListener('click',()=>w.ig?window.open('https://www.instagram.com/reel/'+w.ig+'/','_blank','noopener'):openLB(w));
   const vid=el.querySelector('video');
   if(vid){el.addEventListener('mouseenter',()=>vid.play().catch(()=>{}));el.addEventListener('mouseleave',()=>vid.pause());}
   track.appendChild(el);
