@@ -493,6 +493,7 @@ em{font-weight:700;letter-spacing:-.03em}
       <button data-f="foto">Foto</button>
       <button data-f="diseno">Diseño</button>
       <button data-f="ugc">UGC</button>
+      <button data-f="marcas">Marcas</button>
     </div>
   </div>
   <div class="hs" id="hs">
@@ -626,7 +627,11 @@ const works=[
   {cat:'edicion',t:'Chicos Uniformes',c:'Edición · entrevistas',v:'edicion/chicos-entrevistas.mp4',f:'v'},
   {cat:'foto',t:'Luzu TV / Soy Resu',c:'Fotografía · podcast',img:'foto/06-luzutv-resumido-podcast.jpg',f:'v'},
   {cat:'cortos',t:'Cortometraje',c:'Corto · ficción',yt:'3vCvhz32SUk',th:'maxres1',f:'h'},
-  {cat:'ugc',t:'Fénix',c:'UGC · marca',v:'ugc/fenix-fabrica.mp4',f:'v'},
+  {cat:'marcas',t:'Fénix',c:'Marca · reel',v:'ugc/fenix-fabrica.mp4',f:'v'},
+  {cat:'marcas',t:'Fénix',c:'Marca · reel',v:'ugc/fenix-consultas.mp4',f:'v'},
+  {cat:'ugc',t:'Rutina skincare',c:'UGC · contenido propio',v:'ugc/rutina.mp4',f:'v'},
+  {cat:'ugc',t:'Serum Booster Intense',c:'UGC · producto',v:'ugc/serum.mp4',f:'v'},
+  {cat:'ugc',t:'Seguro de auto',c:'UGC · guion y actuación',v:'ugc/ugc3.mp4',f:'v'},
   {cat:'diseno',t:'Rainbow',c:'Diseño · motion',v:'diseno/rainbow-bici-rodado20.mp4',f:'v'},
   {cat:'foto',t:'Temple Cerveza',c:'Fotografía · producto',img:'foto/17-temple-latas.jpg',f:'v'},
   {cat:'foto',t:'Temple · Guinness',c:'Fotografía · producto',img:'foto/18-temple-guinness.jpg',f:'v'},
@@ -640,14 +645,14 @@ const works=[
   {cat:'foto',t:'Calistenia Grip',c:'Fotografía · evento',img:'foto/26-calistenia-grip.jpg',f:'v'},
   {cat:'foto',t:'Gomex Nutrition',c:'Fotografía · evento',img:'foto/27-gomex-fenix-remo.jpg',f:'v'},
   {cat:'edicion',t:'Buongiorno Propiedades',c:'Edición · reel',ig:'Dec0ClADO02',img:'reels/buongiorno-estacion.jpg',f:'v'},
-  {cat:'ugc',t:'Positive Home',c:'UGC · guionado',ig:'DbMLqpGB56i',img:'reels/positive-home.jpg',f:'v'},
-  {cat:'ugc',t:'Top Alto Vestir',c:'UGC · guionado',ig:'DaJUJOJvb1f',img:'reels/top-alto-vestir.jpg',f:'v'},
-  {cat:'ugc',t:'Sillas Fénix',c:'UGC · guion, grabación y edición',ig:'DObQ-AFD8wG',img:'reels/fenix-silla.jpg',f:'v'},
+  {cat:'marcas',t:'Positive Home',c:'Marca · guionado',ig:'DbMLqpGB56i',img:'reels/positive-home.jpg',f:'v'},
+  {cat:'marcas',t:'Top Alto Vestir',c:'Marca · guionado',ig:'DaJUJOJvb1f',img:'reels/top-alto-vestir.jpg',f:'v'},
+  {cat:'marcas',t:'Sillas Fénix',c:'Marca · guion, grabación y edición',ig:'DObQ-AFD8wG',img:'reels/fenix-silla.jpg',f:'v'},
   {cat:'edicion',t:'Pikii Studio',c:'Edición · reel',ig:'DXkcGsRh_lP',img:'reels/pikii-bienvenido.jpg',f:'v'},
   {cat:'edicion',t:'Pikii Studio',c:'Edición · colaboración',ig:'DXuue4GCTQ1',img:'reels/pikii-busca.jpg',f:'v'},
 ];
 const track=document.getElementById('track');
-const label={cortos:'Corto',edicion:'Edición',foto:'Foto',diseno:'Diseño',ugc:'UGC'};
+const label={cortos:'Corto',edicion:'Edición',foto:'Foto',diseno:'Diseño',ugc:'UGC',marcas:'Marcas'};
 works.forEach((w,i)=>{
   const el=document.createElement('article');
   el.className='card '+w.f; el.dataset.cat=w.cat; el.dataset.cursor=w.yt||w.v||w.ig?'play':'ver';
